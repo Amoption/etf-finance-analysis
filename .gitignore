@@ -1,0 +1,27 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.so
+
+# ===== 虚拟环境 =====
+venv/
+.venv/
+env/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ===== 环境变量/日志 =====
+.env
+*.log
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
+
+# 说明：db.sqlite3 与 CSV 数据文件为完整运行所需，保持纳入版本控制，
+# 便于 clone 后直接 runserver 查看效果。

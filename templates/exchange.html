@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汇率查询</title>
+    <!-- 引入Bootstrap 5 CSS -->
+     <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/exchange.css' %}">
+</head>
+
+<body>
+    <!-- 标准导航栏 -->
+    <nav class="main-nav navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand logo" href="/">Finance Analytics</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/ETF/etf_data/">查询历史ETF数据</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/predict/">数据预测</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/Ex/">汇率</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/fxfx/">风险分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">投资模拟</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content-container container">
+        <h1>📊 汇率查询</h1>
+        <a href="http://127.0.0.1:8000/Ex/Exyuan/" class="currency-link">人民币汇率</a>
+        <a href="http://127.0.0.1:8000/Exhkd/" class="currency-link">港币汇率</a>
+        <div class="loader"></div>
+    </div>
+
+    <!-- 引入Bootstrap 5 JS -->
+ <script src="{% static 'js/bootstrap5.min.js' %}"></script>
+    <script src="{% static 'js/exchange.js' %}"></script>
+</body>
+
+</html>

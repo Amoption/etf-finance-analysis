@@ -1,0 +1,24 @@
+/* 如果有额外的自定义样式，可以在这里添加 */
+.return-home {
+    color: #1e40af;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: #eff6ff;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid #bfdbfe;
+}
+
+.return-home:hover {
+    background: #55a6d2;
+    transform: translateX(-3px);
+}
+
+.return-home::before {
+    content: "←";
+    font-size: 1.1em;
+}

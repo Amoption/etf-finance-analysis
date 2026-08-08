@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <!-- 引入Bootstrap 5 CSS -->
+     <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/etf_graid3.css' %}">
+    <meta charset="UTF-8">
+    <title>ETF 网格交易结果</title>
+    <script src="{% static 'js/chart.min.js' %}"></script>
+    <script src="{% static 'js/jquery.min.js' %}"></script>
+    <!-- 引入自定义CSS -->
+    <link rel="stylesheet" href="{% static 'css/etf_graid3.css' %}">
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg bg-primary navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Finance Analytics</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/ETF/etf_data/">查询历史ETF数据</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/predict/">数据预测</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/Ex/">汇率</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/fxfx/">风险分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">投资模拟</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 表单容器 -->
+    <div class="container my-4">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="card-title">初始本金选择下ETF 网格交易结果</h1>
+                <form id="etf-form">
+                    <div class="mb-3">
+                        <label for="etf-select" class="form-label">选择ETF：</label>
+                        <select id="etf-select" class="form-select"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="start-date" class="form-label">开始日期：</label>
+                        <input type="date" id="start-date" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="end-date" class="form-label">结束日期：</label>
+                        <input type="date" id="end-date" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="initial-capital" class="form-label">初始本金（港币）：</label>
+                        <input type="number" id="initial-capital" class="form-control" value="10000" step="100" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="buy-threshold" class="form-label">买入涨跌幅阈值（%）：</label>
+                        <input type="number" id="buy-threshold" class="form-control" value="5" step="0.1" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="sell-threshold" class="form-label">卖出涨跌幅阈值（%）：</label>
+                        <input type="number" id="sell-threshold" class="form-control" value="5" step="0.1" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="buy-amount" class="form-label">每次买入ETF数量：</label>
+                        <input type="number" id="buy-amount" class="form-control" value="1000" step="100" />
+                    </div>
+                    <button type="button" id="submit-btn" class="btn btn-primary">生成图表</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 图表容器 -->
+    <div class="container my-4">
+        <div class="card">
+            <div class="card-body">
+                <canvas id="gridChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- 返回按钮 -->
+    <div class="container my-4">
+        <a href="index.html" class="btn btn-outline-primary">← 返回首页</a>
+    </div>
+
+    <!-- 引入Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <!-- 引入自定义JS -->
+    <script src="{% static 'js/etf_graid3.js' %}"></script>
+</body>
+
+</html>

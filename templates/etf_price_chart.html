@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETF 价格走势图</title>
+     <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/fxfx.css' %}">
+    <script src="{% static 'js/chart.min.js' %}"></script>
+    <script src="{% static 'js/chart.js-plugin-zoom.min.js' %}"></script>
+    <style>
+        canvas {
+            max-width: 100%;
+            height: 500px;
+        }
+    </style>
+</head>
+<body>
+    <a href="http://127.0.0.1:8000/ETF/etf_data/">返回</a><br>
+    <h1>ETF 价格走势图</h1>
+
+    <form method="get">
+        <label for="symbol">选择ETF：</label>
+        <select name="symbol" id="symbol">
+            {% for symbol, name in etf_info %}
+                <option value="{{ symbol }}" {% if selected_symbol == symbol %}selected{% endif %}>{{ symbol }} - {{ name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="start_date">开始日期：</label>
+        <input type="date" name="start_date" id="start_date" value="{{ start_date }}" min="{{ min_date }}" max="{{ max_date }}">
+
+        <label for="end_date">结束日期：</label>
+        <input type="date" name="end_date" id="end_date" value="{{ end_date }}" min="{{ min_date }}" max="{{ max_date }}">
+
+        <button type="submit">查询</button>
+    </form>
+
+    <div id="chart-container">
+        {% for item in chart_data %}
+            <h2>{{ item.symbol }} - {{ item.name }}</h2>
+            <canvas id="chart-{{ item.symbol }}"></canvas>
+        {% endfor %}
+    </div>
+    <script src="{% static 'js/bootstrap5.min.js' %}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const chartData = {{ chart_data|safe }};
+            chartData.forEach(item => {
+                const ctx = document.getElementById(`chart-${item.symbol}`).getContext('2d');
+                const chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: item.dates,
+                        datasets: [{
+                            label: `${item.symbol} (${item.name}) - 收盘价`,
+                            data: item.prices,
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            fill: true,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: '日期'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    display: true,
+                                    text: '收盘价'
+                                }
+                            }
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主页</title>
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+</head>
+
+<body>
+    <!-- 搜索框 -->
+    <div class="search-container bg-dark text-white p-4">
+        <div class="search-box d-flex justify-content-center">
+            <input type="text" class="search-input form-control me-2" placeholder="输入关键词搜索...">
+            <button class="search-button btn btn-primary">搜索</button>
+        </div>
+    </div>
+
+    <!-- 导航链接 -->
+    <div class="nav-container container my-4">
+        <a href="http://127.0.0.1:8000/ETF/etf_data/" class="nav-link btn btn-light me-2">查询历史ETF数据</a>
+        <a href="http://127.0.0.1:8000/predict/" class="nav-link btn btn-light me-2">数据预测</a>
+        <a href="http://127.0.0.1:8000/Ex/" class="nav-link btn btn-light me-2">汇率</a>
+        <a href="http://127.0.0.1:8000/fxfx/" class="nav-link btn btn-light me-2">风险分析</a>
+        <a href="#" class="nav-link btn btn-light">投资模拟</a>
+    </div>
+
+    <!-- 轮播图 -->
+    <div id="carouselExampleControls" class="carousel slide container my-4" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <a href="#">
+                    <img src="https://picsum.photos/1200/400?random=1" class="d-block w-100" alt="轮播图1">
+                </a>
+            </div>
+            <div class="carousel-item">
+                <a href="#">
+                    <img src="https://picsum.photos/1200/400?random=2" class="d-block w-100" alt="轮播图2">
+                </a>
+            </div>
+            <div class="carousel-item">
+                <a href="#">
+                    <img src="https://picsum.photos/1200/400?random=3" class="d-block w-100" alt="轮播图3">
+                </a>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- 正文内容 -->
+    <div class="content-container container my-4">
+        <h1 class="text-dark">欢迎访问金融分析平台</h1>
+        <!-- 原有内容 -->
+    </div>
+
+    <div class="loader"></div>
+
+    <script src="{% static 'js/bootstrap.min.js' %}"
+        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+        crossorigin="anonymous"></script>
+    <script src="{% static 'js/index.js' %}"></script>
+
+    <!-- 底部 -->
+    <div class="wave-divider"></div>
+    <footer class="footer-container bg-dark text-white p-4">
+        <div class="footer-content container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="text-primary">关于我们</h3>
+                    <p>专业的金融数据分析平台，提供实时市场数据、深度分析和投资策略工具。</p>
+                    <div class="social-links d-flex">
+                        <a href="#" class="btn btn-outline-light me-2"><i class="fab fa-weixin"></i></a>
+                        <a href="#" class="btn btn-outline-light me-2"><i class="fab fa-weibo"></i></a>
+                        <a href="#" class="btn btn-outline-light me-2"><i class="fab fa-github"></i></a>
+                        <a href="#" class="btn btn-outline-light"><i class="far fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="text-primary">快速链接</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>用户协议</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>隐私政策</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>常见问题</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right me-2"></i>服务状态</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="text-primary">联系我们</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="#"><i class="fas fa-map-marker-alt me-2"></i>上海市浦东新区金融中心大厦</a></li>
+                        <li><a href="tel:+862112345678"><i class="fas fa-phone me-2"></i>+86 21 1234 5678</a></li>
+                        <li><a href="mailto:contact@finance.com"><i class="far fa-envelope me-2"></i>contact@finance.com</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom text-center mt-4">
+            <p>&copy; 2012-2023 金融分析平台 XXXX号</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top d-none" id="backToTop">
+        <i class="fas fa-arrow-up text-white"></i>
+    </div>
+</body>
+
+</html>

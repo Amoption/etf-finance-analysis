@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETF 数据分析</title>
+    <link rel="stylesheet" href="{% static 'css/style.css '%}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+      <nav class="main-nav">
+        <div class="container">
+          <a href="/" class="logo">Finance Analytics</a>
+         <a href="http://127.0.0.1:8000/ETF/etf_data/" class="nav-link">查询历史ETF数据</a>
+        <a href="http://127.0.0.1:8000/predict/" class="nav-link">数据预测</a>
+        <a href="http://127.0.0.1:8000/Ex/" class="nav-link">汇率</a>
+        <a href="http://127.0.0.1:8000/fxfx/" class="nav-link">风险分析</a>
+        <a href="#" class="nav-link">投资模拟</a>
+        </div>
+      </nav>
+
+    <style>
+    :root {
+        --primary-color: #2563eb;
+        --secondary-color: #3b82f6;
+        --background-color: #f8fafc;
+        --text-color: #1e293b;
+        --border-color: #e2e8f0;
+    }
+
+    body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        color: var(--text-color);
+        background-color: var(--background-color);
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .form-container {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    label {
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        color: #475569;
+        font-size: 0.9rem;
+    }
+
+    input {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.2s;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    button {
+        width: 100%;
+        padding: 0.875rem;
+        background-color: var(--primary-color);
+        color: white;
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.2s;
+        cursor: pointer;
+        border: none;
+        font-size: 1rem;
+    }
+
+    button:hover {
+        background-color: var(--secondary-color);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+    }
+
+    .result {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        margin-top: 1.5rem;
+    }
+
+    .result h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: #1e293b;
+    }
+
+    #resultText {
+        font-family: 'Menlo', monospace;
+        white-space: pre-wrap;
+        background: #f8fafc;
+        padding: 1rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        overflow-x: auto;
+    }
+
+    /* 导航栏样式优化 */
+    .main-nav {
+        background: var(--primary-color);
+        padding: 1rem 0;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+        margin-left: 2rem;
+    }
+
+    .nav-link {
+        color: rgba(255,255,255,0.9);
+        font-weight: 500;
+        transition: all 0.2s;
+        position: relative;
+    }
+
+    .nav-link:hover {
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: white;
+        transition: width 0.3s;
+    }
+
+    .nav-link:hover::after {
+        width: 100%;
+    }
+
+    @media (max-width: 640px) {
+        .container {
+            padding: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        .form-container {
+            padding: 1.5rem;
+        }
+
+        .nav-links {
+            gap: 1rem;
+            margin-left: 1rem;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📈 ETF 数据分析</h1>
+        <div class="form-container">
+            <form id="analysisForm">
+                <div class="form-group">
+                    <label for="symbol">ETF 代码</label>
+                    <input type="text" id="symbol" name="symbol" placeholder="请输入ETF代码（如：SPY）" required>
+                </div>
+                <div class="form-group">
+                    <label for="start_date">开始日期</label>
+                    <input type="date" id="start_date" name="start_date" required>
+                </div>
+                <div class="form-group">
+                    <label for="end_date">结束日期</label>
+                    <input type="date" id="end_date" name="end_date" required>
+                </div>
+                <button type="submit">开始分析 →</button>
+            </form>
+        </div>
+
+        <div class="result" id="result">
+            <h3>分析结果</h3>
+            <div id="resultText">请提交数据以获取分析结果。</div>
+        </div>
+    </div>
+
+    <script>
+    // 原有JavaScript保持不变，添加加载状态样式
+    document.getElementById('analysisForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const symbol = document.getElementById('symbol').value;
+        const startDate = document.getElementById('start_date').value;
+        const endDate = document.getElementById('end_date').value;
+
+        const resultText = document.getElementById('resultText');
+        resultText.innerHTML = '<div class="loading">分析中... <div class="loader"></div></div>';
+        resultText.style.color = 'inherit';
+
+        try {
+            const response = await fetch(`/analysis/?symbol=${symbol}&start_date=${startDate}&end_date=${endDate}`);
+            const data = await response.json();
+
+            if (data.error) {
+                resultText.innerHTML = `<div class="error">错误：${data.error}</div>`;
+                resultText.style.color = '#dc2626';
+            } else {
+                resultText.textContent = JSON.stringify(data, null, 2);
+            }
+        } catch (error) {
+            resultText.innerHTML = `<div class="error">网络错误：${error.message}</div>`;
+            resultText.style.color = '#dc2626';
+        }
+    });
+    </script>
+
+    <style>
+    .loading {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #64748b;
+    }
+
+    .loader {
+        width: 18px;
+        height: 18px;
+        border: 2px solid #e2e8f0;
+        border-top-color: var(--primary-color);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .error {
+        color: #dc2626;
+        padding: 0.5rem;
+        background: #fee2e2;
+        border-radius: 4px;
+        border: 1px solid #fca5a5;
+    }
+    .footer-nav {
+    margin-top: 3rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.return-home {
+    color: #1e40af; /* 更深的蓝色提升对比度 */
+    font-weight: 600; /* 加粗文字 */
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: #eff6ff; /* 默认添加浅色背景 */
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid #bfdbfe; /* 添加边框增强可见性 */
+}
+
+.return-home:hover {
+    background: #55a6d2;
+    transform: translateX(-3px);
+}
+
+.return-home::before {
+    content: "←";
+    font-size: 1.1em;
+}
+
+@media (max-width: 640px) {
+    .footer-nav {
+        margin-top: 2rem;
+        padding: 1.5rem 0;
+    }
+}
+    </style>
+    <div class="footer-nav">
+        <div class="container">
+            <a href="index.html" class="return-home">← 返回首页</a>
+        </div>
+    </div>
+</body>
+</html>

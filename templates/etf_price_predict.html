@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ETF 价格预测</title>
+</head>
+<body>
+    <h1>ETF 价格预测</h1>
+    {% for group in charts_data %}
+        <h2>预测结果</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>日期</th>
+                    {% for etf in group.predictions %}
+                        <th>{{ etf }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for date, prices in group.predictions.items %}
+                    <tr>
+                        <td>{{ date }}</td>
+                        {% for price in prices %}
+                            <td>{{ price }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endfor %}
+</body>
+</html>

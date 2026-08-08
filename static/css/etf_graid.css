@@ -1,0 +1,47 @@
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #3b82f6;
+    --background-color: #f8fafc;
+    --text-color: #1e293b;
+    --border-color: #e2e8f0;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    line-height: 1.6;
+}
+
+h1 {
+    color: #1e293b;
+}
+
+.return-home {
+    color: #1e40af;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: #eff6ff;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid #bfdbfe;
+}
+
+.return-home:hover {
+    background: #55a6d2;
+    transform: translateX(-3px);
+}
+
+.return-home::before {
+    content: "←";
+    font-size: 1.1em;
+}
+
+#gridChart {
+    width: 100% !important;
+    height: auto !important;
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETF 预测数据可视化</title>
+    <!-- 引入 Bootstrap 5 CSS -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <!-- 引入 Chart.js 库 -->
+    <script src="{% static 'js/chart.min.js' %}"></script>
+    <script src="{% static 'js/jquery.min.js' %}"></script>
+    <!-- 引入自定义 CSS -->
+    <link rel="stylesheet" href="{% static 'css/change_turnover_ai.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="text-center my-4">ETF 预测数据可视化</h1>
+        <div class="form-container d-flex flex-column align-items-center mb-4">
+            <label for="etf-select" class="form-label">选择ETF：</label>
+            <select id="etf-select" class="form-select"></select>
+
+            <label for="start-date" class="form-label">开始日期：</label>
+            <input type="date" id="start-date" class="form-control">
+
+            <label for="end-date" class="form-label">结束日期：</label>
+            <input type="date" id="end-date" class="form-control">
+
+            <label for="days" class="form-label">预测天数：</label>
+            <input type="number" id="days" value="30" min="1" class="form-control">
+
+            <button id="submit-btn" class="btn btn-primary mt-3">生成图表</button>
+        </div>
+        <canvas id="myChart" class="mb-4"></canvas>
+    </div>
+
+    <!-- 引入自定义 JavaScript -->
+     <script src="{% static 'js/bootstrap5.min.js' %}"></script>
+    <script src="{% static 'js/change_turnover_ai.js' %}"></script>
+</body>
+
+</html>

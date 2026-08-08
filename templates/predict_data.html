@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据预测</title>
+    <!-- 引入Bootstrap 5 CSS -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- 引入自定义CSS -->
+    <link rel="stylesheet" href="{% static 'css/predict_data.css' %}">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary main-nav">
+        <div class="container">
+            <a class="navbar-brand logo" href="/">Finance Analytics</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/ETF/etf_data/">查询历史ETF数据</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/predict/">数据预测</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/Ex/">汇率</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/fxfx/">风险分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">投资模拟</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container content-container">
+        <h1>数据预测</h1>
+         <a href="http://127.0.0.1:8000/fxfx/etf2_ai" class="btn btn-primary predict-link" id="predict-link">换手率涨跌幅预测预测</a>
+        <a href="http://127.0.0.1:8000/Exhkd/predict_Ex_hkd/" class="btn btn-primary predict-link" id="predict-link">港币外汇汇率预测</a>
+        <div class="loader"></div>
+        <div class="loading-text">模型正在全力加载中...</div>
+    </div>
+
+    <!-- 引入Bootstrap 5 JS -->
+    <script src="{% static 'js/bootstrap5.min.js' %}"></script>
+    <!-- 引入自定义JS -->
+    <script src="{% static 'js/predict_data.js' %}"></script>
+</body>
+</html>

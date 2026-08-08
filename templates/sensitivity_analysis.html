@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <nav class="main-nav">
+        <div class="container">
+          <a href="/" class="logo">Finance Analytics</a>
+         <a href="http://127.0.0.1:8000/ETF/etf_data/" class="nav-link">查询历史ETF数据</a>
+        <a href="http://127.0.0.1:8000/predict/" class="nav-link">数据预测</a>
+        <a href="http://127.0.0.1:8000/Ex/" class="nav-link">汇率</a>
+        <a href="http://127.0.0.1:8000/fxfx/" class="nav-link">风险分析</a>
+        <a href="#" class="nav-link">投资模拟</a>
+        </div>
+      </nav>
+      
+      <style>
+      .main-nav {
+        background: var(--primary-color);
+        padding: 16px 0;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+      
+      .logo {
+        color: white;
+        font-weight: bold;
+        font-size: 1.4rem;
+        text-decoration: none;
+      }
+      
+      .nav-links {
+        display: flex;
+        gap: 30px;
+        margin-left: 40px;
+      }
+      
+      .nav-link {
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+      
+      .nav-link:hover {
+        color: white;
+        transform: translateY(-1px);
+      }
+      </style>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>敏感系数分析</title>
+    <script src="{% static 'js/chart.min.js' %}"></script>
+</head>
+<body>
+    <canvas id="sensitivityChart" width="800" height="400"></canvas>
+    <script>
+        const exchangeRates = {% for rate in exchange_rates %}
+            {
+                "date": "{{ rate.date|date:'Y-m-d' }}",
+                "USD": {{ rate.USD }}
+            }
+        {% if not forloop.last %},{% endif %}{% endfor %};
+
+        const financialProducts = {% for product in financial_products %}
+            {
+                "date": "{{ product.date }}",
+                "sensitivity": {{ product.sensitivity }}
+            }
+        {% if not forloop.last %},{% endif %}{% endfor %};
+
+        const labels = financialProducts.map(product => product.date);
+        const sensitivityData = financialProducts.map(product => product.sensitivity);
+
+        const ctx = document.getElementById('sensitivityChart').getContext('2d');
+        const sensitivityChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Sensitivity',
+                    data: sensitivityData,
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

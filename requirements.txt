@@ -1,0 +1,14 @@
+# ============================================================
+# ETFapp 依赖
+# ============================================================
+
+Django==3.2.25
+djangorestframework
+pandas
+numpy
+requests
+
+# ---- 可选：仅数据抓取命令（manage.py fetch_*）使用 ----
+akshare
+openpyxl
+tqdm

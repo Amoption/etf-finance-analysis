@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <!-- 加载 Bootstrap CSS -->
+   <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETF 价格走势图</title>
+    <script src="{% static 'js/chart.min.js' %}"></script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Finance Analytics</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/ETF/etf_data/">查询历史ETF数据</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/predict/">数据预测</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/Ex/">汇率</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="http://127.0.0.1:8000/fxfx/">风险分析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">投资模拟</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="link-container">
+            <a href="http://127.0.0.1:8000/Ex/">汇率</a><br>
+        </div>
+        <h1 class="mb-4">港币汇率走势图</h1>
+        <div class="mb-3">
+            <label for="currency-select" class="form-label">货币选择</label>
+            <select id="currency-select" class="form-select"></select>
+        </div>
+        <div class="row mb-3">
+            <div class="col">
+                <label for="start-year" class="form-label">起始年份</label>
+                <select id="start-year" class="form-select"></select>
+            </div>
+            <div class="col">
+                <label for="end-year" class="form-label">结束年份</label>
+                <select id="end-year" class="form-select"></select>
+            </div>
+        </div>
+        <button id="update-chart" class="btn btn-primary">更新图表</button>
+        <canvas id="rate-chart" class="mt-4" width="400" height="200"></canvas>
+    </div>
+
+    <!-- 加载 Bootstrap JS 和自定义 JS -->
+     <script src="{% static 'js/bootstrap5.min.js' %}"></script>
+    <script src="{% static 'js/exchange_hkd.js' %}"></script>
+</body>
+</html>
